@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182d29">
+  <meta name="description" content="Find VA claim guidance, free services, military discounts, and state benefits. A free directory for the U.S. military community.">
+  <meta name="apple-mobile-web-app-title" content="Duty Lantern">
+  <title>Duty Lantern — Military benefits, support & savings</title>
+  <link rel="icon" href="./lantern.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Duty Lantern home">
+        <img src="./lantern.svg" width="38" height="38" alt="">
+        <span>Duty <span>Lantern</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#directory" data-explore>Explore</a>
+        <a href="#claim-guide">Claim guide</a>
+        <a href="#state-benefits">State benefits</a>
+      </nav>
+      <button type="button" class="saved-button" data-saved aria-pressed="false"><span data-icon="bookmark"></span>Saved <span class="saved-count" id="saved-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="home-heading">
+      <canvas id="terrain" aria-hidden="true" width="820" height="552"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="home-heading">Find what<br> <em>you’ve earned.</em></h1>
+          <p>VA claims, free support, and military savings for service members, veterans, and their families.</p>
+          <form class="hero-search" id="hero-search" role="search" aria-label="Search from home">
+            <label class="sr-only" for="hero-query">Search resources</label>
+            <span data-icon="search"></span>
+            <input type="search" id="hero-query" placeholder="Try ‘GI Bill’ or ‘free tickets’" autocomplete="off" maxlength="160">
+            <button type="submit">Search <span data-icon="arrow"></span></button>
+          </form>
+          <div class="quick-links" aria-label="Popular topics">
+            <a href="#claim-guide"><span data-icon="file"></span> VA claim guide</a>
+            <a href="#directory" data-category="savings"><span data-icon="tag"></span> Military discounts</a>
+            <a href="#state-benefits"><span data-icon="pin"></span> Benefits by state</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="wrap no-script">Enable JavaScript to browse Duty Lantern. You can go directly to <a href="https://www.va.gov/disability/how-to-file-claim/">VA disability claims</a>, <a href="https://www.militaryonesource.mil/">Military OneSource</a>, or <a href="https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits">the state and territory index</a>.</p></noscript>
+
+    <section class="wrap topics" aria-labelledby="topics-heading">
+      <div class="section-heading">
+        <h2 id="topics-heading">What do you need?</h2>
+        <p>Browse by topic or start with the directory below.</p>
+      </div>
+      <div class="category-grid" id="topics"></div>
+    </section>
+
+    <section class="wrap directory" id="directory" aria-labelledby="directory-heading">
+      <div class="section-heading directory-head">
+        <div>
+          <h2 id="directory-heading" tabindex="-1">Explore resources</h2>
+          <p>Check the provider’s latest eligibility and terms before you apply or buy.</p>
+        </div>
+        <span class="reviewed"><span data-icon="check"></span> Source review <time data-reviewed datetime="2026-11-28">Nov 28, 2026</time></span>
+      </div>
+      <div class="filters" aria-label="Directory filters">
+        <div class="filter-field query-field">
+          <label for="query">Search directory</label>
+          <div class="directory-input"><span data-icon="search"></span><input id="query" type="search" placeholder="Program, provider, or keyword" autocomplete="off" maxlength="160"></div>
+        </div>
+        <div class="filter-field"><label for="category">Topic</label><select id="category"><option value="">All topics</option></select></div>
+        <div class="filter-field"><label for="audience">Who it may help</label><select id="audience"><option value="">Everyone</option></select></div>
+        <div class="filter-field"><label for="kind">Resource type</label><select id="kind"><option value="">All types</option></select></div>
+      </div>
+      <div class="result-toolbar">
+        <p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button>
+      </div>
+      <div class="results" id="results" aria-label="Resources"></div>
+      <button class="secondary-button show-more" id="show-more" type="button" hidden>Show more resources <span data-icon="down"></span></button>
+    </section>
+
+    <section class="claim-section" id="claim-guide" aria-labelledby="claim-heading">
+      <div class="wrap guide-layout">
+        <div class="section-heading guide-intro">
+          <h2 id="claim-heading">Your VA<br> claim guide</h2>
+          <p>Pick your situation and follow a checklist that takes you to the right pages on VA.gov.</p>
+          <a class="guide-help" href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">Find a free accredited VSO <span data-icon="external"></span></a>
+        </div>
+        <div class="claim-panel">
+          <label for="claim-path">What are you working on?</label>
+          <select id="claim-path"></select>
+          <p id="claim-intro"></p>
+          <div class="progress-line">
+            <label for="claim-progress" id="progress-label">Checklist progress</label>
+            <progress id="claim-progress" value="0" max="5"></progress>
+          </div>
+          <ol id="claim-steps"></ol>
+          <p class="local-note">Your checkmarks stay in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap state-section" id="state-benefits" aria-labelledby="state-heading">
+      <div class="section-heading"><h2 id="state-heading">Benefits where you live</h2><p>Look up state and territory programs for education, taxes, employment, and more.</p></div>
+      <div class="state-picker">
+        <div class="filter-field"><label for="state">State or territory</label><select id="state"><option value="">Choose a location</option></select></div>
+        <a class="primary-button" id="state-link" href="https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits" target="_blank" rel="noopener noreferrer"><span id="state-label">Open the full state &amp; territory index</span> <span data-icon="external"></span></a>
+      </div>
+      <p class="local-note">Source: U.S. Army MyArmyBenefits. Each state sets its own rules.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#top" aria-label="Duty Lantern home"><img src="./lantern.svg" width="34" height="34" alt=""><span>Duty <span>Lantern</span></span></a>
+        <p>An independent guide for the U.S. military community. Your saved resources and checklist progress are stored in this browser.</p>
+      </div>
+      <nav class="footer-links" aria-label="Project links">
+        <button type="button" class="text-button" id="install">Install app</button>
+        <a href="https://github.com/Firegod1991/duty-lantern/issues/new" target="_blank" rel="noopener noreferrer">Report an update <span data-icon="external"></span></a>
+        <a href="https://github.com/Firegod1991/duty-lantern" target="_blank" rel="noopener noreferrer">GitHub <span data-icon="external"></span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <form method="dialog">
+      <h2 id="install-heading">Install Duty Lantern</h2>
+      <p>On an iPhone or iPad, open this site in Safari and use Share → Add to Home Screen. On other devices, look for Install app or Add to Home screen in your browser’s menu.</p>
+      <button class="primary-button">Done</button>
+    </form>
+  </dialog>
+  <div class="sr-only" role="status" id="action-status"></div>
+</body>
+</html>
