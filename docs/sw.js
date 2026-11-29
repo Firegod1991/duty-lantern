@@ -6,7 +6,7 @@ const cacheName = `${cachePrefix}{{ site.github.build_revision }}`;
 const shell = './index.html';
 const files = [
   shell, './style.css', './app.js', './catalog.js', './evidence.js', './search.js', './states.js', './visuals.js',
-  './lantern.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './download.html', './lantern.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './fonts/dm-sans.woff2', './fonts/fraunces.woff2', './fonts/fraunces-italic.woff2',
 ];
 const shellUrl = new URL(shell, self.registration.scope);

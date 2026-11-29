@@ -1,5 +1,9 @@
 node_modules/
 dist/
+native-build/
+*.apk
+*.jks
+*.keystore
 /.impeccable/*
 !/.impeccable/design.json
 .playwright-mcp/

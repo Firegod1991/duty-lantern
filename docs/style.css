@@ -163,6 +163,16 @@ select { padding: 8px 28px 8px 12px; text-overflow: ellipsis; }
 .footer-inner p { max-width: 43ch; color: var(--muted); font-size: .89rem; margin: 8px 0 0; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; font-size: .89rem; font-weight: 750; }
 .footer-links a { display: flex; gap: 5px; min-height: 44px; align-items: center; text-decoration: none; }
+.download-header { display: flex; flex-wrap: wrap; gap: 10px; min-height: 74px; align-items: center; justify-content: space-between; }
+.download-header > a:last-child { font-weight: 750; display: inline-flex; min-height: 44px; align-items: center; }
+.download-page { padding-block: clamp(36px, 7vw, 82px); }
+.download-page h1 { margin: 0; font: 650 clamp(2.5rem, 6vw, 4.8rem)/1.02 var(--display); letter-spacing: -.035em; }
+.download-options { margin-block: 24px; border-block: 1px solid var(--line); }
+.download-options section { padding-block: 22px; }
+.download-options section + section { border-top: 1px solid var(--line); }
+.download-options h2 { margin: 0; font: 650 1.65rem/1.16 var(--display); }
+.download-options p { margin: 8px 0 12px; max-width: 65ch; }
+.download-options p.local-note { margin-bottom: 0; }
 dialog { max-width: min(480px, calc(100% - 32px)); background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 27px; }
 dialog::backdrop { background: #10251fc7; }
 dialog h2 { font: 650 2rem/1.08 var(--display); margin: 0; }

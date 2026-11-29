@@ -4,6 +4,8 @@ Duty Lantern is a free, independent directory for U.S. service members, Guard an
 
 [Open Duty Lantern](https://firegod1991.github.io/duty-lantern/)
 
+[Download the Windows installer or Android APK](https://firegod1991.github.io/duty-lantern/download.html)
+
 ## What you can do
 
 - Search by program, provider, or keyword. Filter by topic, audience, and resource type.
@@ -36,5 +38,14 @@ Open `http://127.0.0.1:4173/` for the development server. Run `npm run preview` 
 - Run `npm test` for catalog, search, and offline file checks. Run `npm run check:links` to request every source URL. Review redirects and automation blocks in a browser.
 
 GitHub Pages publishes `main:/docs` automatically after a push. Run the tests and local build before pushing. Duty Lantern downloads the updated app in the background. When the previous version is still open, the app offers a reload. Bookmarks and checklist progress stay in browser storage across builds.
+
+## Build the installers
+
+The Windows and Android apps include a snapshot of the directory. They load the published site when connected and fall back to the snapshot if the site is unreachable. Each installed app keeps its own local bookmarks and checklist. Weekly catalog updates reach both installers through the same published app.
+
+- **Windows:** Use Windows with the .NET Framework compiler and NSIS. Set `DUTY_LANTERN_MAKENSIS` to the path to `makensis.exe`, then run `pwsh -File scripts/build-windows.ps1`. The app uses the Microsoft Edge WebView2 Runtime. Windows may show a publisher warning for the unsigned setup file.
+- **Android:** Use a JDK, Android SDK Platform 36, and Build Tools 36.0.0. Set `ANDROID_HOME`, `DUTY_LANTERN_ANDROID_KEYSTORE`, and `DUTY_LANTERN_ANDROID_PASSWORD` for the release build, then run `pwsh -File scripts/build-android.ps1`. Keep the signing keystore outside the repository and reuse it for Android releases so installs can update in place.
+
+Release builds go to `native-build/releases/`. Upload the `.exe` and `.apk` with their SHA-256 checksums to the GitHub release. Keep the asset names stable so the downloads page works across releases.
 
 Use a [GitHub issue](https://github.com/Firegod1991/duty-lantern/issues/new) to suggest a listing or report a change. Include the public source link and keep personal information and claim details private.

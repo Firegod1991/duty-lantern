@@ -8,6 +8,8 @@ Build and publish a public app that helps the U.S. military community find benef
 
 Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog has 123 resources, including 34 free services and perks, 34 entries tagged for veterans with disabilities, and 56 state and territory routes.
 
+The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) links to the Windows setup and signed Android APK in GitHub Releases. Both packages include an offline snapshot and use the public site for current content when online.
+
 ## Work
 
 - The claim guide has ten evidence topics covering presumptions, missing records, lay evidence, PTSD, personal assault, and other claim paths. Each topic links to VA or the federal regulation.
@@ -19,3 +21,5 @@ Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `m
 ## Maintenance
 
 Review provider terms and unusual redirects when updating listings. Run `npm test` and `npm run build` before pushing. GitHub issues are the public intake for corrections.
+
+For native release builds, follow the README. Keep the Android signing identity outside the repository and use the same key for subsequent APKs. Publish both installers and their SHA-256 checksums together.
