@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { audiences, categories, claimPaths, featured, resources, reviewed } from '../docs/catalog.js';
-import { filterResources } from '../docs/search.js';
+import { evidenceTopics } from '../docs/evidence.js';
+import { filterResources, noCostFilter } from '../docs/search.js';
 import { states } from '../docs/states.js';
 
 const ids = new Set(resources.map(entry => entry.id));
@@ -55,6 +56,29 @@ test('offline shell files are present', async () => {
   const directory = new URL('../docs/', import.meta.url);
   const code = await readFile(new URL('sw.js', directory), 'utf8');
   const cacheFiles = [...code.matchAll(/'\.\/([^']+)'/g)].map(match => match[1]);
-  assert.ok(cacheFiles.includes('catalog.js') && cacheFiles.includes('index.html'));
+  assert.ok(cacheFiles.includes('catalog.js') && cacheFiles.includes('index.html') && cacheFiles.includes('evidence.js'));
   await Promise.all(cacheFiles.map(file => readFile(new URL(file, directory))));
+});
+
+test('evidence guide uses primary VA and federal regulation links', () => {
+  assert.equal(new Set(evidenceTopics.map(topic => topic.id)).size, evidenceTopics.length);
+  for (const topic of evidenceTopics) {
+    assert.ok(topic.takeaway && topic.details.length && topic.links.length, topic.id);
+    for (const [label, href] of topic.links) {
+      assert.ok(label.trim(), topic.id);
+      const source = new URL(href);
+      assert.equal(source.protocol, 'https:', topic.id);
+      assert.ok(['www.va.gov', 'www.ecfr.gov'].includes(source.hostname), label);
+    }
+  }
+});
+
+test('free, ticket, and disability searches reach the right offers', () => {
+  const free = filterResources(resources, { type: noCostFilter });
+  assert.ok(free.some(entry => entry.id === 'linkedin-premium'));
+  assert.ok(!free.some(entry => ['vet-tix', 'sanctuary'].includes(entry.id)));
+  assert.equal(filterResources(resources, { query: 'free LinkedIn Plus' })[0].id, 'linkedin-premium');
+  assert.ok(filterResources(resources, { query: 'free stuff for disabled vets', audience: 'disabled', type: noCostFilter }).some(entry => entry.id === 'access-pass'));
+  assert.ok(filterResources(resources, { type: 'Ticket program', audience: 'disabled' }).some(entry => entry.id === 'vet-tix'));
+  assert.equal(filterResources(resources, { query: 'missing records' })[0].id, 'standard-claim');
 });

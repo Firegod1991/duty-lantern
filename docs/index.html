@@ -45,6 +45,7 @@
           </form>
           <div class="quick-links" aria-label="Popular topics">
             <a href="#claim-guide"><span data-icon="file"></span> VA claim guide</a>
+            <a href="#directory" data-resource-type="no-cost"><span data-icon="hands"></span> Free stuff</a>
             <a href="#directory" data-category="savings"><span data-icon="tag"></span> Military discounts</a>
             <a href="#state-benefits"><span data-icon="pin"></span> Benefits by state</a>
           </div>
@@ -70,6 +71,11 @@
         </div>
         <span class="reviewed"><span data-icon="check"></span> Source review <time data-reviewed datetime="2026-11-28">Nov 28, 2026</time></span>
       </div>
+      <nav class="directory-shortcuts" aria-label="Popular resource filters">
+        <a href="#directory" data-resource-type="no-cost">Free services &amp; perks</a>
+        <a href="#directory" data-resource-type="Ticket program">Ticket programs</a>
+        <a href="#directory" data-audience="disabled">Disabled veteran resources</a>
+      </nav>
       <div class="filters" aria-label="Directory filters">
         <div class="filter-field query-field">
           <label for="query">Search directory</label>
@@ -92,7 +98,10 @@
         <div class="section-heading guide-intro">
           <h2 id="claim-heading">Your VA<br> claim guide</h2>
           <p>Pick your situation and follow a checklist that takes you to the right pages on VA.gov.</p>
-          <a class="guide-help" href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">Find a free accredited VSO <span data-icon="external"></span></a>
+          <div class="guide-actions">
+            <a class="guide-help" href="#claim-evidence">Compare evidence by claim type <span data-icon="down"></span></a>
+            <a class="guide-help" href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">Find a free accredited VSO <span data-icon="external"></span></a>
+          </div>
         </div>
         <div class="claim-panel">
           <label for="claim-path">What are you working on?</label>
@@ -106,6 +115,15 @@
           <p class="local-note">Your checkmarks stay in this browser.</p>
         </div>
       </div>
+    </section>
+
+    <section class="wrap evidence-section" id="claim-evidence" aria-labelledby="evidence-heading">
+      <div class="section-heading">
+        <h2 id="evidence-heading">What evidence does VA look for?</h2>
+        <p>Compare what you need to show, when VA presumes the connection to service, and what can help if a record is missing.</p>
+      </div>
+      <div class="evidence-list" id="evidence-topics"></div>
+      <p class="local-note">A <a href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">free VA-accredited VSO representative</a> can help you identify evidence for your circumstances.</p>
     </section>
 
     <section class="wrap state-section" id="state-benefits" aria-labelledby="state-heading">
@@ -139,6 +157,11 @@
       <button class="primary-button">Done</button>
     </form>
   </dialog>
+  <aside class="update-banner" id="app-update" aria-label="App update" hidden>
+    <p>A Duty Lantern update is ready.</p>
+    <button class="primary-button" id="reload-update" type="button">Reload</button>
+    <button class="text-button" id="dismiss-update" type="button">Later</button>
+  </aside>
   <div class="sr-only" role="status" id="action-status"></div>
 </body>
 </html>

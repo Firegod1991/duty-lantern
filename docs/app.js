@@ -1,5 +1,6 @@
 import { audiences, categories, claimPaths, resources, reviewed } from './catalog.js';
-import { filterResources } from './search.js';
+import { evidenceTopics } from './evidence.js';
+import { filterResources, noCostFilter } from './search.js';
 import { states } from './states.js';
 import { icon, paintTerrain } from './visuals.js';
 
@@ -96,6 +97,12 @@ function render({ append = false } = {}) {
     if (!onlySaved && topic.dataset.category === filters.category) topic.setAttribute('aria-current', 'true');
     else topic.removeAttribute('aria-current');
   }
+  for (const shortcut of document.querySelectorAll('.directory-shortcuts a')) {
+    const selected = (shortcut.dataset.resourceType && shortcut.dataset.resourceType === filters.type)
+      || (shortcut.dataset.audience && shortcut.dataset.audience === filters.audience);
+    if (selected) shortcut.setAttribute('aria-current', 'true');
+    else shortcut.removeAttribute('aria-current');
+  }
   updateSavedControl();
 
   const visible = Math.min(visibleCount, filtered.length);
@@ -141,7 +148,8 @@ function openDirectory() {
 function setupDirectory() {
   addOptions(controls.category, Object.entries(categories).map(([key, value]) => [key, value.name]));
   addOptions(controls.audience, Object.entries(audiences));
-  addOptions(controls.type, [...new Set(resources.map(entry => entry.type))].sort().map(type => [type, type]));
+  const types = [...new Set(resources.map(entry => entry.type))].sort();
+  addOptions(controls.type, [[noCostFilter, 'Free services & perks'], ...types.map(type => [type, type])]);
 
   for (const [key, category] of Object.entries(categories)) {
     const link = create('a', 'category-link');
@@ -181,12 +189,14 @@ function setupDirectory() {
   });
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-category], a[data-explore]');
+    const link = event.target.closest('a[data-category], a[data-explore], a[data-resource-type], a[data-audience]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onlySaved = false;
     resetFilters();
     controls.category.value = link.dataset.category ?? '';
+    controls.type.value = link.dataset.resourceType ?? '';
+    controls.audience.value = link.dataset.audience ?? '';
     openDirectory();
   });
 
@@ -279,6 +289,80 @@ function setupStates() {
   });
 }
 
+function setupEvidence() {
+  const target = byId('evidence-topics');
+  for (const topic of evidenceTopics) {
+    const item = create('details', 'evidence-topic');
+    const summary = create('summary');
+    const preview = create('span');
+    preview.append(create('strong', '', topic.title), create('span', 'evidence-takeaway', topic.takeaway));
+    summary.append(preview);
+    summary.insertAdjacentHTML('beforeend', icon('down'));
+    const body = create('div', 'evidence-body');
+    body.append(...topic.details.map(detail => create('p', '', detail)));
+    const sources = create('ul', 'evidence-sources');
+    for (const [label, href] of topic.links) {
+      const link = create('a', 'source-link', label);
+      applyExternalLink(link, href);
+      link.insertAdjacentHTML('beforeend', icon('external'));
+      const row = create('li');
+      row.append(link);
+      sources.append(row);
+    }
+    body.append(sources);
+    item.append(summary, body);
+    target.append(item);
+  }
+}
+
+function setupOffline() {
+  if (!('serviceWorker' in navigator)) return;
+  const banner = byId('app-update');
+  const reload = byId('reload-update');
+  const later = byId('dismiss-update');
+  let pending;
+  let activating = false;
+
+  function showUpdate(worker) {
+    if (!worker || !navigator.serviceWorker.controller) return;
+    pending = worker;
+    banner.hidden = false;
+    byId('action-status').textContent = 'A Duty Lantern update is ready.';
+  }
+
+  reload.addEventListener('click', () => {
+    if (!pending || pending.state !== 'installed') return;
+    activating = true;
+    reload.disabled = true;
+    pending.postMessage('activate-update');
+  });
+  later.addEventListener('click', () => {
+    banner.hidden = true;
+    byId('main').focus({ preventScroll: true });
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (activating) location.reload();
+    else if (pending) banner.hidden = true;
+  });
+
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => {
+    showUpdate(registration.waiting);
+    registration.addEventListener('updatefound', () => {
+      const worker = registration.installing;
+      worker?.addEventListener('statechange', () => {
+        if (worker.state === 'installed') showUpdate(worker);
+      });
+    });
+
+    let lastCheck = Date.now();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || Date.now() - lastCheck < 15 * 60_000) return;
+      lastCheck = Date.now();
+      registration.update().catch(() => {});
+    });
+  }).catch(error => console.warn('Duty Lantern offline setup failed.', error));
+}
+
 function setupInstall() {
   const button = byId('install');
   const dialog = byId('install-dialog');
@@ -301,9 +385,6 @@ function setupInstall() {
       dialog.showModal();
     }
   });
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Duty Lantern offline setup failed.', error));
-  }
 }
 
 for (const target of document.querySelectorAll('[data-icon]')) target.innerHTML = icon(target.dataset.icon);
@@ -315,5 +396,7 @@ for (const date of document.querySelectorAll('[data-reviewed]')) {
 paintTerrain(byId('terrain'));
 setupDirectory();
 setupClaims();
+setupEvidence();
 setupStates();
 setupInstall();
+setupOffline();

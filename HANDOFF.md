@@ -6,17 +6,16 @@ Build and publish a public app that helps the U.S. military community find benef
 
 ## Status
 
-Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The launch catalog has 87 resources, including 19 savings entries, and 56 state and territory routes.
+Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog has 123 resources, including 34 free services and perks, 34 entries tagged for veterans with disabilities, and 56 state and territory routes.
 
 ## Work
 
-- The originating Codex chat selected the name, verified official and provider sources, and implemented the app and its tests.
-- Firegod Mesh returned research leads on VA claims, military-family services, and provider discount terms. The app catalog uses sources independently checked by the originating chat.
-- A separate review found three search gaps and a mobile artwork overlap. The corrected launch passed the review and all five Node tests.
+- The claim guide has ten evidence topics covering presumptions, missing records, lay evidence, PTSD, personal assault, and other claim paths. Each topic links to VA or the federal regulation.
+- The catalog now includes LinkedIn Premium, career training, donated tickets, more admission programs, and disability-specific transportation and recreation resources.
+- The GitHub Pages deploy revision identifies the app’s offline cache. Updates download in the background, and an open older version can reload when the update is ready.
 - `DESIGN.md` and `.impeccable/design.json` record the interface tokens and layout.
-- Browser tests against the published app checked search, filters, saved resources, claim steps, location links, and offline reload at desktop and mobile sizes. Automated accessibility scans reported no A/AA violations at either size.
-- The network check requested 143 unique source and location URLs. Five returned automated access errors or timed out. Their published pages were inspected separately.
+- The link check includes the catalog, evidence citations, and location pages. Provider and agency sites may reject automated requests, so check those sources directly.
 
 ## Maintenance
 
-Review provider terms and unusual redirects when updating listings. The README covers local testing and offline cache updates. GitHub issues are the public intake for corrections.
+Review provider terms and unusual redirects when updating listings. Run `npm test` and `npm run build` before pushing. GitHub issues are the public intake for corrections.

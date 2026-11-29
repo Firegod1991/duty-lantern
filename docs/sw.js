@@ -1,8 +1,11 @@
+---
+layout: null
+---
 const cachePrefix = 'duty-lantern-shell-';
-const cacheName = `${cachePrefix}1`;
+const cacheName = `${cachePrefix}{{ site.github.build_revision }}`;
 const shell = './index.html';
 const files = [
-  shell, './style.css', './app.js', './catalog.js', './search.js', './states.js', './visuals.js',
+  shell, './style.css', './app.js', './catalog.js', './evidence.js', './search.js', './states.js', './visuals.js',
   './lantern.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './fonts/dm-sans.woff2', './fonts/fraunces.woff2', './fonts/fraunces-italic.woff2',
 ];
@@ -22,6 +25,10 @@ self.addEventListener('activate', event => {
     await Promise.all(stale.map(name => caches.delete(name)));
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'activate-update') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('fetch', event => {

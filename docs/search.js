@@ -9,10 +9,17 @@ function normalize(value) {
     .trim();
 }
 
-const ignored = new Set(['a', 'an', 'and', 'can', 'do', 'for', 'get', 'how', 'i', 'is', 'my', 'the', 'to', 'where', 'with']);
+export const noCostFilter = 'no-cost';
+const freeTypes = new Set(['Free perk', 'Free service']);
+const ignored = new Set(['a', 'an', 'and', 'can', 'do', 'find', 'for', 'get', 'how', 'i', 'is', 'my', 'stuff', 'the', 'to', 'where', 'with']);
+
+function matchesType(entry, type) {
+  if (type === noCostFilter) return freeTypes.has(entry.type);
+  return !type || entry.type === type;
+}
 
 export function filterResources(resources, filters) {
-  const phrase = normalize(filters.query ?? '');
+  const phrase = normalize(filters.query ?? '').replace(/\bvets?\b/g, 'veterans').replace(/\blinkedin plus\b/g, 'linkedin premium');
   const terms = phrase.split(' ').filter(word => word && !ignored.has(word));
   const matches = [];
 
@@ -20,10 +27,11 @@ export function filterResources(resources, filters) {
     if (filters.saved && !filters.saved.has(entry.id)) continue;
     if (filters.category && entry.category !== filters.category) continue;
     if (filters.audience && !entry.roles.includes(filters.audience)) continue;
-    if (filters.type && entry.type !== filters.type) continue;
+    if (!matchesType(entry, filters.type)) continue;
 
     const title = normalize(entry.title);
     const metadata = [entry.source, entry.type, categories[entry.category].name, ...entry.roles.map(role => audiences[role])];
+    if (entry.roles.includes('disabled')) metadata.push('disabled veteran veterans disability accessible');
     const words = new Set(normalize([entry.title, entry.summary, entry.eligibility, entry.tags, ...metadata].join(' ')).split(' '));
     if (!terms.every(term => words.has(term) || (term.length >= 5 && term.endsWith('s') && words.has(term.slice(0, -1))))) continue;
 
