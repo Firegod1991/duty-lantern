@@ -1,5 +1,6 @@
 import { audiences, categories, claimPaths, resources, reviewed } from './catalog.js';
 import { evidenceTopics } from './evidence.js';
+import { locators, locatorUrl } from './nearby.js';
 import { filterResources, noCostFilter } from './search.js';
 import { states } from './states.js';
 import { icon, paintTerrain } from './visuals.js';
@@ -289,6 +290,32 @@ function setupStates() {
   });
 }
 
+function setupNearby() {
+  const zip = byId('nearby-zip');
+  const status = byId('nearby-status');
+  const list = byId('locator-list');
+  const links = new Map();
+  for (const locator of locators) {
+    const row = create('li');
+    const text = create('div');
+    text.append(create('h3', '', locator.name), create('p', '', locator.summary));
+    const link = create('a', 'source-link', locator.source);
+    link.setAttribute('aria-label', `${locator.source} finder for ${locator.name} (new tab)`);
+    link.insertAdjacentHTML('beforeend', icon('external'));
+    applyExternalLink(link, locator.href);
+    links.set(locator, link);
+    row.append(text, link);
+    list.append(row);
+  }
+
+  byId('nearby-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const value = zip.value.trim();
+    for (const [locator, link] of links) link.href = locatorUrl(locator, value);
+    status.textContent = value ? `VA search links are set to ZIP ${value}.` : 'VA search links open without a ZIP code.';
+  });
+}
+
 function setupEvidence() {
   const target = byId('evidence-topics');
   for (const topic of evidenceTopics) {
@@ -398,5 +425,6 @@ setupDirectory();
 setupClaims();
 setupEvidence();
 setupStates();
+setupNearby();
 setupInstall();
 setupOffline();

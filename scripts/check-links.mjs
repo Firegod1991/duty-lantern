@@ -1,11 +1,13 @@
 import { resources } from '../docs/catalog.js';
 import { evidenceTopics } from '../docs/evidence.js';
+import { locators } from '../docs/nearby.js';
 import { states } from '../docs/states.js';
 
 const stateIndex = 'https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits';
 const urls = [...new Set([
   ...resources.map(entry => entry.url),
   ...evidenceTopics.flatMap(topic => topic.links.map(([, url]) => url.split('#')[0])),
+  ...locators.map(locator => locator.href),
   stateIndex,
   ...states.map(state => `${stateIndex}/${state.path}`),
 ])];

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { audiences, categories, claimPaths, featured, resources, reviewed } from '../docs/catalog.js';
 import { evidenceTopics } from '../docs/evidence.js';
+import { locators, locatorUrl } from '../docs/nearby.js';
 import { filterResources, noCostFilter } from '../docs/search.js';
 import { states } from '../docs/states.js';
 
@@ -81,4 +82,23 @@ test('free, ticket, and disability searches reach the right offers', () => {
   assert.ok(filterResources(resources, { query: 'free stuff for disabled vets', audience: 'disabled', type: noCostFilter }).some(entry => entry.id === 'access-pass'));
   assert.ok(filterResources(resources, { type: 'Ticket program', audience: 'disabled' }).some(entry => entry.id === 'vet-tix'));
   assert.equal(filterResources(resources, { query: 'missing records' })[0].id, 'standard-claim');
+});
+
+test('local VA finders carry the ZIP and the right facility type to VA.gov', () => {
+  for (const locator of locators) {
+    const link = new URL(locatorUrl(locator, '92101'));
+    if (locator.facilityType) {
+      assert.equal(link.hostname, 'www.va.gov');
+      assert.equal(link.searchParams.get('address'), '92101');
+      assert.equal(link.searchParams.get('facilityType'), locator.facilityType);
+    } else {
+      assert.equal(link.href, locator.href);
+    }
+    assert.equal(locatorUrl(locator, 'bad!'), locator.href);
+  }
+});
+
+test('military pay and local lodging are searchable by program', () => {
+  assert.equal(filterResources(resources, { query: 'BAH rate lookup', type: 'Calculator' })[0].id, 'bah-lookup');
+  assert.equal(filterResources(resources, { query: 'Fisher House', type: noCostFilter })[0].id, 'fisher-house');
 });
