@@ -102,3 +102,16 @@ test('military pay and local lodging are searchable by program', () => {
   assert.equal(filterResources(resources, { query: 'BAH rate lookup', type: 'Calculator' })[0].id, 'bah-lookup');
   assert.equal(filterResources(resources, { query: 'Fisher House', type: noCostFilter })[0].id, 'fisher-house');
 });
+
+test('gaming and gym searches distinguish free listings from programs with limited access', () => {
+  const games = { query: 'free video games', category: 'recreation', audience: 'veteran' };
+  assert.ok(filterResources(resources, games).some(entry => entry.id === 'stack-up-crates'));
+  assert.deepEqual(new Set(filterResources(resources, { ...games, type: noCostFilter }).map(entry => entry.id)), new Set([
+    'epic-weekly-games', 'steam-free-games', 'xbox-free-games', 'gog-free-games',
+  ]));
+
+  const gym = { query: 'gym membership', category: 'recreation' };
+  assert.ok(filterResources(resources, { ...gym, audience: 'veteran' }).some(entry => entry.id === 'va-whole-health-fitness'));
+  assert.ok(filterResources(resources, { ...gym, audience: 'guard', type: noCostFilter }).some(entry => entry.id === 'asymca-fitness-membership'));
+  assert.ok(!filterResources(resources, { ...gym, audience: 'veteran', type: noCostFilter }).some(entry => entry.id === 'asymca-fitness-membership'));
+});

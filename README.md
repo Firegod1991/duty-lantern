@@ -12,6 +12,7 @@ Duty Lantern is a free, independent directory for U.S. service members, Guard an
 - Follow VA disability checklists for a first claim, a pre-discharge claim, a new condition or increase, and a decision review. Each step opens VA guidance.
 - Compare evidence by claim type. Explore what presumptions establish, how to document a claim with missing records, and which evidence rules apply to PTSD and personal assault.
 - Browse free services, free perks, ticket programs, and veteran disability resources. Provider terms explain verification, requirements, and any fees.
+- Find game giveaways, military gaming groups, and adaptive recreation. Follow the fitness guide to ask your VA facility about local options or check Armed Services YMCA membership eligibility.
 - Find benefit guides for all 50 states, D.C., and five U.S. territories.
 - Open VA care, Vet Center, and benefits-office finders with a ZIP code. Find local USO centers, Fisher Houses, base ticket offices, parks, and museums through their own finders.
 - Search for military pay tables, BAH rates, retirement tools, and military credit protections alongside travel and retail offers.

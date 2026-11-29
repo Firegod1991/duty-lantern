@@ -73,10 +73,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .topics { padding-top: 54px; }
 .section-heading h2 { font: 650 clamp(2.3rem, 4.2vw, 3.3rem)/1.05 var(--display); letter-spacing: -.031em; margin: 0; text-wrap: balance; }
 .section-heading p { margin: 8px 0 0; color: var(--muted); max-width: 64ch; }
-.category-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.category-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .category-link { display: grid; grid-template-columns: 24px 1fr; gap: 11px; align-items: start; min-height: 102px; padding: 18px 16px; text-decoration: none; }
-.category-link:not(:nth-child(4n)) { border-right: 1px solid var(--line); }
-.category-link:nth-child(n+5) { border-top: 1px solid var(--line); }
+.category-link:not(:nth-child(3n)) { border-right: 1px solid var(--line); }
+.category-link:nth-child(n+4) { border-top: 1px solid var(--line); }
 .category-link:hover, .category-link[aria-current='true'] { background: #eaece0; }
 .category-link > .icon { color: var(--accent); width: 22px; height: 22px; margin-top: 1px; }
 .category-link strong { font-size: 1.03rem; display: block; font-weight: 800; line-height: 1.25; }
@@ -118,6 +118,15 @@ select { padding: 8px 28px 8px 12px; text-overflow: ellipsis; }
 .result-empty h3 { font: 650 1.55rem/1.2 var(--display); margin: 0 0 5px; }
 .result-empty p { color: var(--muted); margin: 0; }
 .show-more { display: flex; margin: 24px auto 0; }
+
+.fitness-section { padding-bottom: 56px; }
+.fitness-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
+.fitness-paths article { padding-top: 16px; }
+.fitness-paths h3 { margin: 0; font: 650 1.32rem/1.2 var(--display); }
+.fitness-paths ol { margin: 10px 0 0; padding-left: 1.35em; }
+.fitness-paths li { margin-bottom: 6px; }
+.fitness-paths p { margin: 9px 0 0; }
+.fitness-paths .source-link { margin-right: 9px; font-size: .9rem; }
 
 .claim-section { background: var(--forest); color: var(--light); }
 .guide-layout { display: grid; grid-template-columns: .85fr 1.38fr; gap: clamp(35px, 6vw, 95px); align-items: start; padding-block: 68px; }
@@ -192,9 +201,12 @@ dialog h2 { font: 650 2rem/1.08 var(--display); margin: 0; }
 @media (max-width: 880px) {
   .wrap { width: calc(100% - 44px); }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .category-link:not(:nth-child(4n)) { border-right: 0; }
+  .category-link:not(:nth-child(3n)) { border-right: 0; }
   .category-link:nth-child(odd) { border-right: 1px solid var(--line); }
   .category-link:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .category-link:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .fitness-paths { grid-template-columns: 1fr; gap: 0; }
+  .fitness-paths article + article { border-top: 1px solid var(--line); margin-top: 12px; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

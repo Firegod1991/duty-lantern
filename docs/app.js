@@ -100,7 +100,8 @@ function render({ append = false } = {}) {
   }
   for (const shortcut of document.querySelectorAll('.directory-shortcuts a')) {
     const selected = (shortcut.dataset.resourceType && shortcut.dataset.resourceType === filters.type)
-      || (shortcut.dataset.audience && shortcut.dataset.audience === filters.audience);
+      || (shortcut.dataset.audience && shortcut.dataset.audience === filters.audience)
+      || (shortcut.dataset.category && shortcut.dataset.category === filters.category);
     if (selected) shortcut.setAttribute('aria-current', 'true');
     else shortcut.removeAttribute('aria-current');
   }
