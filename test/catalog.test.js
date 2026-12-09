@@ -115,3 +115,13 @@ test('gaming and gym searches distinguish free listings from programs with limit
   assert.ok(filterResources(resources, { ...gym, audience: 'guard', type: noCostFilter }).some(entry => entry.id === 'asymca-fitness-membership'));
   assert.ok(!filterResources(resources, { ...gym, audience: 'veteran', type: noCostFilter }).some(entry => entry.id === 'asymca-fitness-membership'));
 });
+
+test('veterans can find gym and wedding offers with the right cost filters', () => {
+  const gyms = { query: 'free gym membership', category: 'recreation', audience: 'veteran', type: noCostFilter };
+  const gymIds = filterResources(resources, gyms).map(entry => entry.id);
+  assert.ok(gymIds.includes('catch-a-lift-gym') && gymIds.includes('pikes-peak-ymca-wellness'));
+
+  const rings = { query: 'free diamond ring', audience: 'veteran' };
+  assert.equal(filterResources(resources, rings)[0].id, 'vow-vine-diamond');
+  assert.ok(!filterResources(resources, { ...rings, type: noCostFilter }).some(entry => entry.id === 'vow-vine-diamond'));
+});
