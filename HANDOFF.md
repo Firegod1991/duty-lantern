@@ -6,7 +6,7 @@ Build and publish a public app that helps the U.S. military community find benef
 
 ## Status
 
-Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog has 217 resources, including 35 games and recreation entries, and 56 state and territory routes.
+Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog in this checkout has 233 resources, including 35 games and recreation entries, and 56 state and territory routes.
 
 The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) links to the Windows setup and signed Android APK in GitHub Releases. Both packages include an offline snapshot and use the public site for current content when online.
 
@@ -18,6 +18,8 @@ The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) l
 - Added gym membership routes through Catch A Lift and the Pikes Peak YMCA, arts and adventure programs, museum access, and wedding and cruise offers. Listings say when an offer requires a purchase, donation, or travel expenses.
 - The family listings distinguish VA general caregiver support from the comprehensive caregiver stipend program and link survivors to the VA request to continue a pending claim.
 - The directory points to VA’s 2027 compensation and allowance tables, Aid and Attendance evidence form, mortgage hardship options, and funding fee exemptions and refunds.
+- Added official routes for VET TEC 2.0, VA Work Study and apprenticeships, local job centers, military spouse license reimbursement, SSVF and HUD-VASH housing help, and VA debt, urgent care, dental insurance, and home modifications. Added family support through EFMP, Our Military Kids, and TAPS, plus VA fraud reporting.
+- Replaced the broken VA service dog benefits page with VA’s guide to the same veterinary benefit.
 - The local finder links to eight agency or provider searches. VA searches accept a ZIP code for care, Vet Centers, and benefits offices. The catalog includes Fisher House lodging, installation ticket offices, military pay and allowance tools, retirement guides, and consumer-credit protections.
 - The GitHub Pages deploy revision identifies the app’s offline cache. Updates download in the background, and an open older version can reload when the update is ready.
 - `DESIGN.md` and `.impeccable/design.json` record the interface tokens and layout.
