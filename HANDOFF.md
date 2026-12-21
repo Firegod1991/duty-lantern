@@ -20,6 +20,7 @@ The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) l
 - The directory points to VA’s 2027 compensation and allowance tables, Aid and Attendance evidence form, mortgage hardship options, and funding fee exemptions and refunds.
 - Added VA’s announcement of the automatic 2027 cost-of-living increase and the agency’s guidance on eligibility reviews for additional GI Bill months under Rudisill and Perkins.
 - Added VA’s 2027 pension and survivor rate tables, the VGLI premium holiday guidance, and free tax preparation through IRS-certified volunteers.
+- Updated Heroes Sail Free to the cruise line’s new offer page and recorded the December 29 booking deadline for the temporary fare discount.
 - Added official routes for VET TEC 2.0, VA Work Study and apprenticeships, local job centers, military spouse license reimbursement, SSVF and HUD-VASH housing help, and VA debt, urgent care, dental insurance, and home modifications. Added family support through EFMP, Our Military Kids, and TAPS, plus VA fraud reporting.
 - Replaced the broken VA service dog benefits page with VA’s guide to the same veterinary benefit.
 - Added 27 listings covering free courses, scholarships, family services, commissary coupons, Exchange shopping, verified retail and travel rates, museum admission, and military park passes in Florida, Oregon, and Utah.
