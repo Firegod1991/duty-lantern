@@ -16,7 +16,7 @@ U.S. service members, Guard and Reserve members, veterans, retirees, families, c
 
 ## Product purpose
 
-Find a relevant program, understand the main terms, and get to the agency or provider to take the next step. Launch coverage includes disability claims, free services, savings, health care, work and education, housing and finances, family benefits, military life, and state and territory guides.
+Find a relevant program, understand the main terms, and get to the agency or provider to take the next step. Launch coverage includes disability claims, free services, savings, health care, meals and food help, work and education, housing and finances, financial counseling, family benefits, military life, and state and territory guides.
 
 ## Product principles
 

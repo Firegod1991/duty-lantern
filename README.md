@@ -14,8 +14,8 @@ Duty Lantern is a free, independent directory for U.S. service members, Guard an
 - Browse free services, free perks, ticket programs, and veteran disability resources. Provider terms explain verification, requirements, and any fees.
 - Find game giveaways, military gaming groups, and adaptive recreation. Follow the fitness guide to ask your VA facility about local options or check Armed Services YMCA membership eligibility.
 - Find benefit guides for all 50 states, D.C., and five U.S. territories.
-- Open VA care, Vet Center, and benefits-office finders with a ZIP code. Find local USO centers, Fisher Houses, base ticket offices, parks, and museums through their own finders.
-- Search for military pay tables, BAH rates, retirement tools, and military credit protections alongside travel and retail offers.
+- Open VA care, Vet Center, and benefits-office finders with a ZIP code. Find local USO centers, Fisher Houses, base ticket offices, parks, museums, food banks, and Meals on Wheels through their own finders.
+- Search for meals, SNAP, food pantries, free financial counseling, fee-only military planners, emergency grants, military pay tables, BAH rates, retirement tools, and military credit protections.
 - Bookmark resources, save checklist progress, and install the app using your browser. The directory and checklists work offline after the first successful load. Provider sites require a connection.
 
 Audience filters help you browse. Agencies and providers determine eligibility, terms, and deadlines. Duty Lantern is independent of the VA, the Department of Defense, and the listed providers. Search terms, bookmarks, and checkmarks stay in your browser. The app has no accounts or analytics scripts. Provider websites handle any applications, verification, or purchases.

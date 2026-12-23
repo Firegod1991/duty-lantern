@@ -101,7 +101,8 @@ function render({ append = false } = {}) {
   for (const shortcut of document.querySelectorAll('.directory-shortcuts a')) {
     const selected = (shortcut.dataset.resourceType && shortcut.dataset.resourceType === filters.type)
       || (shortcut.dataset.audience && shortcut.dataset.audience === filters.audience)
-      || (shortcut.dataset.category && shortcut.dataset.category === filters.category);
+      || (shortcut.dataset.category && shortcut.dataset.category === filters.category)
+      || (shortcut.dataset.query && shortcut.dataset.query === filters.query);
     if (selected) shortcut.setAttribute('aria-current', 'true');
     else shortcut.removeAttribute('aria-current');
   }
@@ -191,7 +192,7 @@ function setupDirectory() {
   });
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-category], a[data-explore], a[data-resource-type], a[data-audience]');
+    const link = event.target.closest('a[data-category], a[data-explore], a[data-resource-type], a[data-audience], a[data-query]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onlySaved = false;
@@ -199,6 +200,7 @@ function setupDirectory() {
     controls.category.value = link.dataset.category ?? '';
     controls.type.value = link.dataset.resourceType ?? '';
     controls.audience.value = link.dataset.audience ?? '';
+    controls.query.value = link.dataset.query ?? '';
     openDirectory();
   });
 

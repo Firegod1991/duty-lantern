@@ -6,7 +6,7 @@ Build and publish a public app that helps the U.S. military community find benef
 
 ## Status
 
-Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog has 291 resources, including 35 games and recreation entries, and 56 state and territory routes.
+Published on [GitHub Pages](https://firegod1991.github.io/duty-lantern/) from `main:/docs` in the [public repository](https://github.com/Firegod1991/duty-lantern). The catalog has 323 resources, including 35 games and recreation entries, and 56 state and territory routes.
 
 The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) links to the Windows setup and signed Android APK in GitHub Releases. Both packages include an offline snapshot and use the public site for current content when online.
 
@@ -25,7 +25,8 @@ The [downloads page](https://firegod1991.github.io/duty-lantern/download.html) l
 - Replaced the broken VA service dog benefits page with VA’s guide to the same veterinary benefit.
 - Added 27 listings covering free courses, scholarships, family services, commissary coupons, Exchange shopping, verified retail and travel rates, museum admission, and military park passes in Florida, Oregon, and Utah.
 - Added 24 veteran-focused listings for VA health access, claims and financial assistance, legal and employment services, state property-tax exemptions, and free travel and museum admission.
-- The local finder links to eight agency or provider searches. VA searches accept a ZIP code for care, Vet Centers, and benefits offices. The catalog includes Fisher House lodging, installation ticket offices, military pay and allowance tools, retirement guides, and consumer-credit protections.
+- Added SNAP, Feeding America, Meals on Wheels, 211, WIC, senior and emergency food programs, and VA food-security, dietitian, and cooking-class routes. Added free financial counseling through VBBP and NFCC, fee-only MQFP planners, FINVET, HUD housing counselors, VA fiduciary help, and emergency grants from USA Cares, the American Legion, VFW, and DAV. Added eyeglasses, in-home aide care, Home-Based Primary Care, state veterans homes, Compensated Work Therapy, Presidential Memorial Certificates, and medal replacements.
+- The local finder links to ten agency or provider searches, including food banks and Meals on Wheels. VA searches accept a ZIP code for care, Vet Centers, and benefits offices. The catalog includes Fisher House lodging, installation ticket offices, military pay and allowance tools, retirement guides, and consumer-credit protections.
 - The GitHub Pages deploy revision identifies the app’s offline cache. Updates download in the background, and an open older version can reload when the update is ready.
 - `DESIGN.md` and `.impeccable/design.json` record the interface tokens and layout.
 - The link check includes the catalog, evidence citations, and location pages. Provider and agency sites may reject automated requests, so check those sources directly.
