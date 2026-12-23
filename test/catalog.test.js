@@ -116,6 +116,15 @@ test('gaming and gym searches distinguish free listings from programs with limit
   assert.ok(!filterResources(resources, { ...gym, audience: 'veteran', type: noCostFilter }).some(entry => entry.id === 'asymca-fitness-membership'));
 });
 
+test('veterans can find crisis, education, community care, and cemetery benefits', () => {
+  assert.equal(filterResources(resources, { query: 'Veterans Crisis Line' })[0].id, 'veterans-crisis-line');
+  assert.equal(filterResources(resources, { query: 'Yellow Ribbon' })[0].id, 'yellow-ribbon');
+  assert.equal(filterResources(resources, { query: 'Montgomery GI Bill' })[0].id, 'montgomery-gi-bill');
+  assert.equal(filterResources(resources, { query: 'community care outside VA' })[0].id, 'va-community-care');
+  assert.equal(filterResources(resources, { query: 'national cemetery burial' })[0].id, 'national-cemetery');
+  assert.ok(filterResources(resources, { query: 'USERRA job', audience: 'veteran' }).some(entry => entry.id === 'userra'));
+});
+
 test('veterans can find meals, SNAP, and financial advisors', () => {
   assert.equal(filterResources(resources, { query: 'SNAP food stamps' })[0].id, 'snap-food-stamps');
   assert.equal(filterResources(resources, { query: 'free meals' })[0].id, 'feeding-america-food');
